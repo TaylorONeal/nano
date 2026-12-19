@@ -1,0 +1,17 @@
+# Never commit media or device dumps
+*.mp3
+*.m4a
+*.aac
+*.flac
+*.wav
+*.aiff
+*.m4v
+*.mp4
+*.mov
+*.bin
+*.ipsw
+*.img
+*.dfu
+__pycache__/
+.DS_Store
+out/

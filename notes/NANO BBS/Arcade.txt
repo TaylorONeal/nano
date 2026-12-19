@@ -1,0 +1,8 @@
+<title>DOOR GAME</title>
+LOADING TUNNEL.EXE...
+INSERT 1 CREDIT.
+
+YOU LOSE 3 LIVES AND 40 MINUTES.
+WORTH IT.
+
+[1] <a href="Login.txt">BACK TO BOARD</a>

@@ -1,0 +1,12 @@
+<title>Yoga Mode</title>
+YOGA MODE
+
+<a href="Sutras 1 Samadhi.txt">Samadhi Pada: stillness</a>
+<a href="Sutras 2 Sadhana.txt">Sadhana Pada: practice</a>
+<a href="Sutras 3 Vibhuti.txt">Vibhuti Pada: focus</a>
+<a href="Sutras 4 Kaivalya.txt">Kaivalya Pada: freedom</a>
+
+<a href="Breath.txt">Three-minute breath</a>
+<a href="Mandala TV.txt">Mandala TV: how to watch</a>
+
+Sanskrit from Patanjali's Yoga Sutras. The English lines are short paraphrases, not a formal translation.

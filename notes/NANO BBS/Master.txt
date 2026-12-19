@@ -1,0 +1,5 @@
+<title>MASTER.TAP</title>
+ENTER CODE:
+
+[1] <a href="Win.txt">8</a>
+[2] <a href="Lose.txt">3</a>

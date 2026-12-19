@@ -1,0 +1,8 @@
+<title>/ARCHIVE</title>
+DIR /ARCHIVE
+MIX01.TAP   MIX02.TAP
+MASTER.TAP [LOCKED]
+README.NFO
+
+[1] <a href="Nfo.txt">READ README.NFO</a>
+[2] <a href="Master.txt">OPEN MASTER.TAP</a>

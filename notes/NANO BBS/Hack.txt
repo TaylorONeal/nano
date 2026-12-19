@@ -1,0 +1,9 @@
+<title>ACCESS DENIED</title>
+PASSWORD: ********
+ACCESS DENIED.
+TRACE INITIATED... 12%
+
+YOU YANK THE PHONE CORD. THE MODEM SCREAMS.
+
+[1] <a href="NANO BBS.txt">REDIAL</a>
+[2] <a href="Glitch.txt">WAIT IN THE STATIC</a>

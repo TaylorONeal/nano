@@ -1,0 +1,5 @@
+<title>TAPE EATEN</title>
+THE DECK EATS THE TAPE. CHUNK-CHUNK-WHIRR.
+GAME OVER.
+
+[1] <a href="NANO BBS.txt">PRESS REWIND</a>

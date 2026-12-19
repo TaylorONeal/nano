@@ -1,0 +1,41 @@
+# The approach
+
+Order matters. Each step is reversible until the one before it is verified.
+
+## 1. Back up the whole thing
+1. Mount the iPod (use disk mode if it doesn't mount). Check it shows up: `system_profiler SPUSBDataType` and `diskutil list` on macOS.
+2. Copy the entire volume, hidden folders included, to an external drive: `rsync -a /Volumes/<IPOD>/ /path/to/backup-YYYY-MM-DD/`.
+3. Verify: compare file counts and checksums against the iPod before you change anything.
+4. Every later sync: keep a checksummed copy of every file you add on an external drive first.
+
+The music on an old iPod is stored under `iPod_Control/Music/F00..F49` with scrambled four-letter filenames. Your iPod's database (`iPod_Control/iTunes/iTunesDB`) is what maps those to titles, so keep it in the backup.
+
+## 2. Rescue the old music (if it's yours)
+Old iPods are time capsules. To get the songs back with real names, read each file's tags (with `ffprobe`, [mutagen](https://github.com/quodlibet/mutagen) or similar) and copy them out as `Artist/Album/NN Title.ext`. Keep the originals in the backup untouched.
+
+## 3. Sync with an open-source tool
+- **macOS Finder** still syncs the nano natively.
+- **[iOpenPod](https://iopenpod.com/)** (GPL-3.0, macOS 12.3+): an open source iTunes replacement. Music, playlists, photos, podcasts, backups. Open the iPod and check it reads correctly before your first sync.
+- **[libgpod](https://github.com/fadingred/libgpod)**-based tools (Strawberry, gtkpod) on Linux.
+
+Gotchas we hit:
+- A sync tool manages the whole library. If you sync from a folder, a later sync from a different folder can remove the first folder's music. Keep one source of truth.
+- macOS can block a scripted eject while a Finder window has the iPod open. Eject from Finder.
+- A double space or odd character in a filename can break a batch render. Sanitize names first.
+- Tag the visualizer videos (title, artist, album) as music videos so they sort nicely.
+
+## 4. Load the fun stuff
+- Render videos with [`../visualizers/`](../visualizers/). Test **one** on the device before rendering the rest.
+- Copy [`../notes/`](../notes/) into the iPod's `Notes` folder. Check that the Sanskrit diacritics (ā ṛ ś) display; if you see boxes, strip them.
+- Read back playlists and counts, eject safely, check Cover Flow.
+
+## 5. Optional: the bootrom (read-only)
+[wInd3x](https://github.com/freemyipod/wInd3x) is a tethered bootrom/DFU exploit by q3k that works on the nano 3G. It runs unsigned code from RAM; a reboot clears it. Read [the writeup](https://q3k.org/wInd3x.html) first.
+
+What we did and didn't do:
+- Only the read-only, RAM-only commands from the upstream README (haxed DFU, bootrom dump, firmware decrypt).
+- Never wrote the iPod's NOR or NAND flash.
+- Upstream regularly tests on Linux; macOS was untested at the time of writing. A Linux VM or a Raspberry Pi is the fallback.
+- Anything you dump stays on your machine. Don't publish Apple firmware or keys.
+
+Follow the upstream instructions, not a copy here; they change. See the [disclaimers](../README.md#disclaimers): this step can void warranties and, done wrong, can brick a device.

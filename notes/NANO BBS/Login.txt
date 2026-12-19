@@ -1,0 +1,11 @@
+<title>GUEST</title>
+GUEST ACCESS GRANTED.
+MESSAGE BOARD: 1 UNREAD.
+
+> FROM: ???
+> THE RADIO NANO MASTER TAPE IS IN THE ARCHIVE.
+> FIND IT BEFORE MIDNIGHT.
+
+[1] <a href="Archive.txt">OPEN /ARCHIVE</a>
+[2] <a href="Arcade.txt">PLAY DOOR GAME</a>
+[3] <a href="Wopr.txt">LIST GAMES</a>
