@@ -23,6 +23,7 @@ Gotchas we hit:
 - macOS can block a scripted eject while a Finder window has the iPod open. Eject from Finder.
 - A double space or odd character in a filename can break a batch render. Sanitize names first.
 - Tag the visualizer videos (title, artist, album) as music videos so they sort nicely.
+- Some library writers don't flag video items as video. After a sync, check on the device itself that each video plays as video, not as audio only.
 
 ## 4. Load the fun stuff
 - Render videos with [`../visualizers/`](../visualizers/). Test **one** on the device before rendering the rest.

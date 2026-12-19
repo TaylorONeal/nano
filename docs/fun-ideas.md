@@ -28,3 +28,12 @@ Checked December 2026. USB only, no opening the case.
 - Easter-egg tickers: one line every few seconds from 80s sci-fi.
 - A yoga mode where the mandala breathes with the bass and a sutra card fades in every 30 seconds.
 - A Notes adventure whose final screen sends you to a playlist. The game is the liner notes.
+
+## More things that worked
+- **Your own films as a Videos playlist.** Letterbox anything you made to the nano's screen and spec:
+  ```bash
+  ffmpeg -i my-film.mov -vf "scale=320:240:force_original_aspect_ratio=decrease,pad=320:240:(ow-iw)/2:(oh-ih)/2,fps=30,format=yuv420p" \
+    -c:v libx264 -profile:v baseline -level 3.0 -b:v 1200k -maxrate 1400k -bufsize 1400k \
+    -c:a aac -b:a 160k -ar 44100 -ac 2 -movflags +faststart my-film.m4v
+  ```
+- **Homemade podcasts with offline text-to-speech.** Write short spoken-word episodes, render them locally with an offline TTS engine (for example [Kokoro](https://github.com/hexgrad/kokoro), Apache-2.0), encode to AAC, and sync them as podcasts so the nano remembers your place. Nothing leaves your machine.
