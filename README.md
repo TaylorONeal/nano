@@ -16,6 +16,7 @@ The short version: this little thing can't run custom firmware yet, but it plays
 | [`notes/`](notes/) | Plain-text files for the iPod's Notes app. `NANO BBS` is a choose-your-own-adventure 1986 bulletin-board hack, played with the click wheel. `Yoga` is a linked yoga mode: the four padas, a three-minute breath, and how to watch Mandala TV. |
 | [`docs/approach.md`](docs/approach.md) | The order of operations: back up, rescue old music, sync with open-source tools, then poke at the bootrom (read-only). |
 | [`docs/radio-mixes.md`](docs/radio-mixes.md) | How to turn your own library into "radio station" mixes: energy arcs, spoken station IDs, cover art that looks like a crate of tapes. |
+| [`docs/sync-pipeline.md`](docs/sync-pipeline.md) | Why videos can play as audio and podcasts can vanish, the fields the firmware reads, the video encode spec, and `tools/nano_gate.py`, a read-back check to run before every eject. |
 | [`docs/fun-ideas.md`](docs/fun-ideas.md) | Ranked list of what's possible on the 3G and what isn't (yet). |
 | [`docs/device.md`](docs/device.md) | Specs, formats, recovery button combos. |
 | [`docs/reading-list.md`](docs/reading-list.md) | The best articles, talks and repos on iPod hacking. |
