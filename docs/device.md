@@ -13,6 +13,6 @@
 
 ## Formats it plays
 - **Audio:** MP3, AAC/M4A, ALAC, WAV, AIFF. Not FLAC, OGG or Opus: transcode those to 256k AAC.
-- **Video:** H.264 Baseline, up to 640x480, 30 fps, with AAC-LC audio. The scripts here output Constrained Baseline L3.0 at 320x240, about 1.2 Mbps + AAC 160k, about 10 MB a minute.
+- **Video:** H.264 Baseline, up to 640x480, 30 fps, with AAC-LC audio. The scripts here output Constrained Baseline L3.0 at 320x240, about 1.2 Mbps + AAC 160k, about 10 MB a minute. [`../tools/encode_film.sh`](../tools/encode_film.sh) uses a tighter target: level 1.3, at most 768 kbps.
 - **Photos:** JPEGs via the sync tool, shown as slideshows with music.
 - **Notes:** plain `.txt` files in the iPod's `Notes` folder (disk use on), each under about 4 KB, linkable with `<a href="...">`. See [`../notes/`](../notes/).
