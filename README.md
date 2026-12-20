@@ -20,6 +20,10 @@ The short version: this little thing can't run custom firmware yet, but it plays
 | [`docs/fun-ideas.md`](docs/fun-ideas.md) | Ranked list of what's possible on the 3G and what isn't (yet). |
 | [`docs/device.md`](docs/device.md) | Specs, formats, recovery button combos. |
 | [`docs/reading-list.md`](docs/reading-list.md) | The best articles, talks and repos on iPod hacking. |
+| [`docs/sync.md`](docs/sync.md) | Why synced videos can play as sound only and podcasts can go missing, and the tools we use to fix and check it. |
+| [`tools/nano_gate.py`](tools/nano_gate.py) | Read-only health check for an iPod's database and files. |
+| [`tools/nano_sync.py`](tools/nano_sync.py) | A cautious sync built on iOpenPod: back up, plan, sync, check again. Uses [`tools/nano_dbversion.py`](tools/nano_dbversion.py). |
+| [`tools/encode_film.sh`](tools/encode_film.sh) | Fit your own film to the nano's screen. |
 | [`tools/station_id.sh`](tools/station_id.sh) | Make a spoken station ID with the macOS `say` voice. |
 
 ## Quick start
@@ -39,9 +43,9 @@ python3 visualizers/mandala.py my-song.m4a my-song-mandala.m4v --sutras visualiz
 python3 visualizers/boombox.py my-song.m4a my-song-boombox.m4v --title "RADIO NANO" --glitch 1.0
 ```
 
-Every output is H.264 Constrained Baseline level 3.0, 320x240, 30 fps, about 1.2 Mbps video plus 160k AAC: inside the nano 3G's spec. That's about 10 MB per minute, so a 4 GB nano holds a few hours of video. Pick favorites. Then add the videos with Finder or [iOpenPod](https://iopenpod.com/) and copy `notes/` into the iPod's `Notes` folder (disk mode on).
+Every output is H.264 Constrained Baseline level 3.0, 320x240, 30 fps, about 1.2 Mbps video plus 160k AAC: inside the nano 3G's spec. That's about 10 MB per minute, so a 4 GB nano holds a few hours of video. Pick favorites. Then add the videos with Finder or [iOpenPod](https://iopenpod.com/) (read [`docs/sync.md`](docs/sync.md) first: our first iOpenPod sync made every video play as sound only) and copy `notes/` into the iPod's `Notes` folder (disk mode on).
 
-Tested here: all nine `make_viz.sh`/`boombox.py` styles and `mandala.py` render and pass an `ffprobe` check, and the same pipeline was loaded onto a real nano 3G. Your mileage may vary.
+Tested here: all nine `make_viz.sh`/`boombox.py` styles and `mandala.py` render and pass an `ffprobe` check, and the same pipeline was loaded onto a real nano 3G. The first load played as sound only because of a database problem. We've since written a corrected database, but haven't yet confirmed video playback on the iPod's screen. Details in [`docs/sync.md`](docs/sync.md).
 
 ![Mandala and a sutra card](previews/mandala-and-sutra-card.png)
 

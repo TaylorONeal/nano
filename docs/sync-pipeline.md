@@ -12,7 +12,7 @@ The nano 3G decides how to treat a track from its record in `iPod_Control/iTunes
 | Not under Compilations | `compilation_flag` 0x1E = 0. |
 | Podcasts menu lists shows | A dataset `mhsd` of type 3 holding a playlist whose `mhyp` flags at 0x2A have bit 0x1 set, with one group entry (`mhip` marker at 0x11) per show and one item entry per episode. Without it the menu counts episodes but shows none. |
 
-Some writers only produce an older database layout with no room for these fields. Tagging the files (`stik` 9 for movie, 21 plus `pcst` for podcast) helps importers that read tags, but it can't fix a writer that never stores the result. Use a writer that does, then check.
+Some writers only produce an older database layout with no room for these fields. Tagging the files (`stik` 9 for movie, 21 plus `pcst` for podcast) helps importers that read tags, but it can't fix a writer that never stores the result. Use a writer that does, then check. The exact cause on our nano, and a wrapper that fixes it, are in [sync.md](sync.md).
 
 Field offsets come from the open-source iOpenPod project's chunk definitions, which are based on captures of Apple's own output.
 
@@ -38,9 +38,9 @@ ffmpeg -i in.mp4 -vf "scale=320:240:force_original_aspect_ratio=decrease,pad=320
 Test the whole pipeline on a copy of the library first if you can. A dry run is cheap; a bad database on the device is not.
 
 ## The gate: `tools/nano_gate.py`
-Standard library only, read-only. It parses the database and fails on: missing or wrong-size files, video tracks not flagged as video, H.264 outside the model's limits (if `ffprobe` is installed), podcast tracks with the wrong type or flags, a missing type-3 Podcasts playlist or show groups, expected playlists that are missing or empty, and compilation flags on podcasts.
+Read-only. Needs only Python, plus `ffmpeg` and `ffprobe` for the media checks. It parses the database and fails on: missing or wrong-size files, video tracks not flagged as video, H.264 outside the model's limits (if `ffprobe` is installed), podcast tracks with the wrong type or flags, a missing type-3 Podcasts playlist or show groups, expected playlists that are missing or empty, track lengths or sample rates that don't match the file, and files that don't decode cleanly. A compilation flag on a podcast fails the gate; on any other track it is a warning. It decodes every file, so allow a few minutes.
 
 ## Other lessons
-- Long files that pass the database checks can still be broken. Decode each one end to end (`ffmpeg -v error -i FILE -f null -`) and compare its real length with the length in the database. A track that stops early usually has a wrong length there.
+- Long files that pass the database checks can still be broken. The gate now decodes each one end to end and compares its real length with the length in the database. A track that stops early usually has a wrong length there.
 - If a button misbehaves on every track, old ones included, suspect the hardware, the Hold switch or the firmware before suspecting your files. Reset (Menu + center for about 8 seconds). The nano's diagnostic mode (reset, then hold center + Previous) has a key test.
 - External drives that drop off mid-write corrupt files. Plug backup drives directly into the computer, not through a hub.
