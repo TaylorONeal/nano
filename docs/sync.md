@@ -17,6 +17,8 @@ Our nano reports `DBVersion=3` about itself. iOpenPod 1.68.1 used that number as
 
 **Status:** the new database has been written to our nano and reads back correctly, with every video and podcast marked as one. We haven't yet confirmed on the iPod's own screen that the menus and playback are fixed. Treat this as a likely fix until this page says otherwise.
 
+The fields the firmware reads are listed in [sync-pipeline.md](sync-pipeline.md).
+
 ## The tools
 
 | Tool | What it does |

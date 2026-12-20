@@ -25,7 +25,7 @@ Gotchas we hit:
 - Tag the visualizer videos (title, artist, album) as music videos so they sort nicely.
 - iOpenPod 1.68.1 wrote our nano a database too old to say which tracks are videos or podcasts, so videos played as sound only and podcast episodes didn't list. Cause, likely fix and tools: [sync.md](sync.md).
 - Tagging can damage a file without any warning. Decode every file after you tag it. See [sync.md](sync.md#other-things-that-bit-us).
-- After a sync, play one video and one podcast episode on the iPod itself.
+- Before you eject, read the database back with the gate in [sync-pipeline.md](sync-pipeline.md). Then play one video and one podcast episode on the iPod itself.
 
 ## 4. Load the fun stuff
 - Render videos with [`../visualizers/`](../visualizers/). Test **one** on the device before rendering the rest.
