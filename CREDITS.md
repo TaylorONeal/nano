@@ -38,7 +38,7 @@ These are the ideas our code is a small, simple version of. It doesn't implement
 ## In the repo
 
 - **Noto Serif Devanagari**, by the Noto project, under the [SIL Open Font License 1.1](visualizers/fonts/OFL-NotoSerifDevanagari.txt). Bundled unmodified.
-- **The Yoga Sutras** are Patanjali's. The English paraphrases are ours, and so are their mistakes.
+- **The Yoga Sutras** are Patanjali's. An AI agent wrote out the Sanskrit lines, and nobody has checked them against an edition. The English paraphrases are ours. So are the mistakes in both.
 
 ## The people keeping old iPods alive
 

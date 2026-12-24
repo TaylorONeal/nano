@@ -9,4 +9,4 @@ YOGA MODE
 <a href="Breath.txt">Three-minute breath</a>
 <a href="Mandala TV.txt">Mandala TV: how to watch</a>
 
-Sanskrit from Patanjali's Yoga Sutras. The English lines are short paraphrases, not a formal translation.
+The verses are from Patanjali's Yoga Sutras. An AI agent wrote out the Sanskrit and nobody has checked it against a printed edition. The English lines are short paraphrases, not a formal translation.
