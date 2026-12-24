@@ -1,83 +1,97 @@
-# nano
+# RADIO NANO
 
-Fun, safe-ish things to do with an old **iPod nano 3rd generation** (the "fat" video nano, model A1236), over a USB cable, with no screwdriver involved.
+**A tiny TV and radio station for a 2007 iPod nano, programmed on your computer.**
 
-The short version: this little thing can't run custom firmware yet, but it plays 320x240 video perfectly. So instead of a live visualizer, you **pre-render** one for each mix and it plays in sync with zero stutter. Add a hidden text adventure in the Notes app, a yoga mode, and some homemade "radio station" mixes, and a 2007 gadget gets a second life.
+![Four channels: a DJ deck, a pattern editor, a side-scrolling game and a mandala, all drawn from the same 24 second tune](previews/hero.png)
 
-> **Read the [disclaimers](#disclaimers) first.** Not affiliated with Apple. No warranty. You can lose data. Only use music you own.
+The third-generation iPod nano (the fat one) has a 320x240 screen, no wifi, no app store and no custom firmware. You can't run your own code on it in any practical way. You can hand it a video.
 
-![The visualizer styles](previews/styles-grid.png)
+So the show gets made ahead of time. Every frame is drawn on your computer by software that has already listened to the whole song. A live visualizer only knows what's playing right now. This one knows the tempo, where the beats land, when the drop comes and how it ends before it draws frame one. The deck can show you the next few seconds. The game can build its whole level first and put a coin on every hi-hat it heard.
 
-## What's in here
+Then the iPod just presses play.
 
-| Folder | What it does |
-|---|---|
-| [`visualizers/`](visualizers/) | Turn any audio file into a nano-safe music video. Nine looks: neon scope, Mandelbrot zoom, spectrum waterfall, Game of Life, 8-bit bars, rewound VHS tape, green-phosphor terminal, "DJ hacker" fractal HUD, and a glitchy 80s boombox. Plus an audio-reactive mandala with kinetic Yoga Sutra cards. |
-| [`notes/`](notes/) | Plain-text files for the iPod's Notes app. `NANO BBS` is a choose-your-own-adventure 1986 bulletin-board hack, played with the click wheel. `Yoga` is a linked yoga mode: the four padas, a three-minute breath, and how to watch Mandala TV. |
-| [`docs/approach.md`](docs/approach.md) | The order of operations: back up, rescue old music, sync with open-source tools, then poke at the bootrom (read-only). |
-| [`docs/radio-mixes.md`](docs/radio-mixes.md) | How to turn your own library into "radio station" mixes: energy arcs, spoken station IDs, cover art that looks like a crate of tapes. |
-| [`docs/sync-pipeline.md`](docs/sync-pipeline.md) | Why videos can play as audio and podcasts can vanish, the fields the firmware reads, the video encode spec, and `tools/nano_gate.py`, a read-back check to run before every eject. |
-| [`docs/fun-ideas.md`](docs/fun-ideas.md) | Ranked list of what's possible on the 3G and what isn't (yet). |
-| [`docs/device.md`](docs/device.md) | Specs, formats, recovery button combos. |
-| [`docs/reading-list.md`](docs/reading-list.md) | The best articles, talks and repos on iPod hacking. |
-| [`docs/sync.md`](docs/sync.md) | Why synced videos can play as sound only and podcasts can go missing, and the tools we use to fix and check it. |
-| [`tools/nano_gate.py`](tools/nano_gate.py) | Read-only health check for an iPod's database and files. |
-| [`tools/nano_sync.py`](tools/nano_sync.py) | A cautious sync built on iOpenPod: back up, plan, sync, check again. Uses [`tools/nano_dbversion.py`](tools/nano_dbversion.py). |
-| [`tools/encode_film.sh`](tools/encode_film.sh) | Fit your own film to the nano's screen. |
-| [`tools/station_id.sh`](tools/station_id.sh) | Make a spoken station ID with the macOS `say` voice. |
+## The channels
 
-## Quick start
+| | Channel | What you're watching |
+|---|---|---|
+| 1 | **DECK** | The whole track on one strip, the next few seconds on another, a platter turning at exactly 33 1/3. |
+| 2 | **TRACKER** | A 1980s pattern editor running backwards: it listens to your song and writes down what it heard. |
+| 3 | **ARCADE** | An attract-mode game where your song is the level. Jumps leave and land on the beat. |
+| 4 | **MANDALA** | Eight-fold symmetry, one ring of colour at a time, a bar per wave. Can show Yoga Sutra cards. |
+
+![The station ident followed by all four channels](previews/station.gif)
+
+One 16-colour palette and one hand-drawn pixel font across all of them, plus a five-second station ident. [Why it looks like this](docs/design.md).
+
+There's also **teletext**: a 1986 bulletin-board break-in you play in the iPod's Notes app with the click wheel. [About the Notes pack](notes/).
+
+![Three screens from NANO BBS, the Notes adventure](previews/bbs.png)
+
+## Try it now
+
+No iPod needed. No song needed either, there's a test tune built in.
 
 ```bash
-# macOS
-brew install ffmpeg libraqm
-python3 -m pip install numpy pillow
+brew install ffmpeg                  # macOS; on Debian or Ubuntu: sudo apt install ffmpeg
+python3 -m pip install numpy
 
-# a "DJ hacker" video for a song you own
-TITLE="RADIO NANO" bash visualizers/make_viz.sh djhacker my-song.m4a
-
-# a yoga mandala with sutra cards
-python3 visualizers/mandala.py my-song.m4a my-song-mandala.m4v --sutras visualizers/sutras.tsv
-
-# a glitchy boombox
-python3 visualizers/boombox.py my-song.m4a my-song-boombox.m4v --title "RADIO NANO" --glitch 1.0
+git clone https://github.com/TaylorONeal/nano.git
+cd nano
+python3 visualizers/nano_tv.py deck --demo      # writes deck-demo.m4v, open it in any player
+python3 tools/notes_play.py                     # the BBS game, in your terminal
 ```
 
-Every output is H.264 Constrained Baseline level 3.0, 320x240, 30 fps, about 1.2 Mbps video plus 160k AAC: inside the nano 3G's spec. That's about 10 MB per minute, so a 4 GB nano holds a few hours of video. Pick favorites. Then add the videos with Finder or [iOpenPod](https://iopenpod.com/) (read [`docs/sync.md`](docs/sync.md) first: our first iOpenPod sync made every video play as sound only) and copy `notes/` into the iPod's `Notes` folder (disk mode on).
+Then give it something you own:
 
-Tested here: all nine `make_viz.sh`/`boombox.py` styles and `mandala.py` render and pass an `ffprobe` check, and the same pipeline was loaded onto a real nano 3G. The first load played as sound only because of a database problem. We've since written a corrected database, but haven't yet confirmed video playback on the iPod's screen. Details in [`docs/sync.md`](docs/sync.md).
+```bash
+python3 visualizers/nano_tv.py arcade my-song.m4a
+```
 
-![Mandala and a sutra card](previews/mandala-and-sutra-card.png)
+If something complains, `python3 tools/nano_doctor.py` says what's missing and how to get it.
 
-## The rules this project follows
+## Where to go next
 
-1. **Back up first.** The whole iPod volume, hidden `iPod_Control` folder included, checksummed, before any sync.
+| You have | Go to |
+|---|---|
+| Curiosity and a laptop | [Start here, path one](docs/start-here.md#path-one-no-ipod) |
+| An iPod nano 3G and one song | [Start here, path two](docs/start-here.md#path-two-one-song-on-a-real-ipod) |
+| A free weekend and a music library | [Start here, path three](docs/start-here.md#path-three-run-the-station), then [Programming the station](docs/station.md) |
+| Videos that play as sound only | [Sync and the database](docs/sync.md) |
+
+## What works, and what nobody has checked
+
+- **Checked:** all four channels, the ident and the demo tune render on macOS and come out as the H.264 we asked for. The Notes games have no dead links. The pictures on this page are real frames from the renderer.
+- **Not checked:** these four channels have never been loaded on an iPod. They've mostly been fed the test tune and synthetic drum patterns, so your real song may find something we didn't.
+- **Half checked:** an earlier set of videos did go onto a real nano 3G, and played as sound only because of a database problem. A corrected database has been written and reads back clean. Nobody has yet confirmed on the iPod's own screen that it fixed playback. [The whole story](docs/sync.md).
+
+If you try it on a device, [send a device report](https://github.com/TaylorONeal/nano/issues/new?template=device_report.yml). "It didn't work" is a useful report.
+
+## House rules
+
+1. **Back up first.** The whole iPod volume, hidden `iPod_Control` folder included, with checksums, before any sync.
 2. **USB only.** No opening the case, no soldering.
-3. **Read-only exploits.** If you try [wInd3x](https://github.com/freemyipod/wInd3x), stick to the RAM-only steps (haxed DFU, dump, decrypt). Never write the iPod's flash.
-4. **Link, don't redistribute.** Firmware, games and other people's tools live in their upstream projects. This repo links to them.
-5. **Your music stays yours.** No audio files in this repo, ever.
+3. **Never write the iPod's flash.** If you try [wInd3x](https://github.com/freemyipod/wInd3x), stay with the steps that only touch RAM.
+4. **Link, don't redistribute.** Firmware, games and other people's tools live in their own projects.
+5. **Your music stays yours.** No audio files in this repo, ever. The test tune is synthesised by code when you ask for it.
 
-## Disclaimers
+## All the docs
 
-Please actually read these.
+[Start here](docs/start-here.md) ·
+[Channels and options](visualizers/) ·
+[Notes pack](notes/) ·
+[Programming the station](docs/station.md) ·
+[Design](docs/design.md) ·
+[Backup and loading](docs/approach.md) ·
+[Sync and the database](docs/sync.md) ·
+[The device](docs/device.md) ·
+[What else a nano 3G can do](docs/fun-ideas.md) ·
+[Reading list](docs/reading-list.md) ·
+[Contributing](CONTRIBUTING.md)
 
-- **Not affiliated with Apple.** This is an independent hobby project. It is not affiliated with, endorsed by, sponsored by or approved by Apple Inc. Apple, iPod, iPod nano, iTunes, Finder, Cover Flow and Mac are trademarks of Apple Inc., registered in the U.S. and other countries. All other product names, trademarks and registered trademarks belong to their respective owners and are used only to identify compatible hardware and software.
-- **No warranty. Use at your own risk.** Everything here is provided "as is" under the MIT license, without warranty of any kind. You are responsible for your device and your data. Syncing, restoring or reformatting an iPod can erase everything on it. Back up first.
-- **Exploits can brick things and void warranties.** Bootrom/DFU exploit tools like wInd3x run unsigned code on the device. That may void any remaining warranty, may break your iPod, and is your call alone. This repo does not include or distribute any exploit code. It only links to the upstream project and describes the read-only steps we chose to follow.
-- **No Apple firmware, no Apple software, no games.** This repo contains no Apple firmware, bootrom dumps, decryption keys, iTunes components or click-wheel game binaries, and you should not open issues or pull requests that add them. If you dump or decrypt your own device's firmware, keep it on your own machine.
-- **Only use music you own or have the right to use.** The visualizers render audio you supply. Don't use them to copy, rip, share or publish music you don't have rights to, and don't upload rendered videos containing copyrighted music unless you have permission. Respect copyright law, including the DMCA in the U.S. and its equivalents elsewhere. Don't use anything here to get around DRM or copy protection on media.
-- **Laws vary.** Reverse engineering, interoperability and anti-circumvention rules differ by country. Check what applies to you. Nothing here is legal advice.
-- **Homage, not affiliation.** The on-screen easter eggs (a towel, the number 42, a certain WOPR, light cycles, 88 mph) are short affectionate nods to 80s and sci-fi pop culture. No affiliation with or endorsement by any of those works or their owners is implied.
-- **The yoga text.** The Sanskrit is from Patanjali's Yoga Sutras, which is in the public domain. The English lines are our own short paraphrases, not a formal translation. Nothing here is medical or health advice.
+## Legal, credits, licence
 
-## Licenses
+Code and docs are [MIT](LICENSE). The bundled Devanagari font is under the SIL Open Font License.
 
-- **Code and docs:** [MIT](LICENSE).
-- **Fonts** in `visualizers/fonts/`: Cormorant Garamond and Noto Serif Devanagari, both under the [SIL Open Font License 1.1](visualizers/fonts/). The license texts sit next to the font files. They are bundled unmodified, only so `mandala.py` can render the sutra cards.
-- **Upstream tools** (iOpenPod, wInd3x, libgpod, qemu-ipod-nano and others) keep their own licenses. They are linked, not included.
+This is an independent hobby project, not affiliated with or endorsed by Apple. iPod and iPod nano are trademarks of Apple Inc. There is no warranty, and a sync gone wrong can erase an iPod. The full version is in [LEGAL.md](LEGAL.md) and it's worth the three minutes.
 
-## Credits
-
-Built on the shoulders of the [freemyipod](https://freemyipod.org/) community, [q3k's wInd3x](https://q3k.org/wInd3x.html), [iOpenPod](https://iopenpod.com/), the [Click Wheel Games Preservation Project](https://github.com/Olsro/ipodclickwheelgamespreservationproject), [qemu-ipod-nano](https://github.com/lemonjesus/qemu-ipod-nano), [FFmpeg](https://ffmpeg.org/), and the 2007 [tunequest](https://www.tunequest.org/choose-your-own-adventure-interactive-fiction-for-ipod/20070121/) post that showed iPod Notes could hold an adventure game.
-
-Made with help from Claude.
+The people, papers and games this borrows ideas from are in [CREDITS.md](CREDITS.md).

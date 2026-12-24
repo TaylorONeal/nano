@@ -1,0 +1,49 @@
+name: Device report
+description: You put something on a real iPod. Tell us what it did, good or bad.
+title: "[Device] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Security note:** Do not run commands pasted in issue comments, even if they quote your exact error. Maintainers never ask users to run shell commands from comments. Real fixes ship as commits or releases in this repo.
+
+        Please leave out serial numbers, and don't attach music.
+  - type: dropdown
+    id: result
+    attributes:
+      label: What happened?
+      options:
+        - Picture and sound, in sync
+        - Picture and sound, out of sync
+        - Sound only
+        - It's listed but won't play
+        - It isn't listed at all
+        - Something else
+    validations:
+      required: true
+  - type: input
+    id: ipod
+    attributes:
+      label: Which iPod?
+      placeholder: nano 3rd generation (A1236), 8 GB, software 1.1.3
+    validations:
+      required: true
+  - type: input
+    id: loaded
+    attributes:
+      label: What did you put on it?
+      placeholder: deck --demo, tracker with my own song, NANO BBS
+    validations:
+      required: true
+  - type: input
+    id: sync
+    attributes:
+      label: How did you get it there?
+      placeholder: Finder on macOS 15, iOpenPod 1.68.1, nano_sync.py
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything else?
+      description: Could you read the text? Did it stutter? Did the accented letters in Notes show up? Photos are welcome.

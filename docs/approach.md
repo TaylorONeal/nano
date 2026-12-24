@@ -1,6 +1,6 @@
-# The approach
+# Backup and loading
 
-Order matters. Each step is reversible until the one before it is verified.
+Order matters. Finish and check each step before you start the next, because step 1 is what gets you out of trouble in all the others.
 
 ## 1. Back up the whole thing
 1. Mount the iPod (use disk mode if it doesn't mount). Check it shows up: `system_profiler SPUSBDataType` and `diskutil list` on macOS.
@@ -22,14 +22,13 @@ Gotchas we hit:
 - A sync tool manages the whole library. If you sync from a folder, a later sync from a different folder can remove the first folder's music. Keep one source of truth.
 - macOS can block a scripted eject while a Finder window has the iPod open. Eject from Finder.
 - A double space or odd character in a filename can break a batch render. Sanitize names first.
-- Tag the visualizer videos (title, artist, album) as music videos so they sort nicely.
-- iOpenPod 1.68.1 wrote our nano a database too old to say which tracks are videos or podcasts, so videos played as sound only and podcast episodes didn't list. Cause, likely fix and tools: [sync.md](sync.md).
-- Tagging can damage a file without any warning. Decode every file after you tag it. See [sync.md](sync.md#other-things-that-bit-us).
-- Before you eject, read the database back with the gate in [sync-pipeline.md](sync-pipeline.md). Then play one video and one podcast episode on the iPod itself.
+- iOpenPod 1.68.1 wrote our nano a database too old to say which tracks are videos or podcasts, so videos played as sound only and podcast episodes didn't list. Cause, likely fix and tools: [Sync and the database](sync.md).
+- Tagging can damage a file without any warning. Decode every file after you tag it. How: [other things that bit us](sync.md#other-things-that-bit-us).
+- Before you eject, read the database back with [the gate](sync.md#check-an-ipod). Then play one video and one podcast episode on the iPod itself.
 
 ## 4. Load the fun stuff
-- Render videos with [`../visualizers/`](../visualizers/). Test **one** on the device before rendering the rest.
-- Copy [`../notes/`](../notes/) into the iPod's `Notes` folder. Check that the Sanskrit diacritics (ā ṛ ś) display; if you see boxes, strip them.
+- Render a [channel](../visualizers/). Test **one** on the device before rendering the rest.
+- Copy the two folders in [`notes/`](../notes/) into the iPod's `Notes` folder. Check that the Sanskrit diacritics (ā ṛ ś) display; if you see boxes, strip them.
 - Read back playlists and counts, eject safely, check Cover Flow.
 
 ## 5. Optional: the bootrom (read-only)
@@ -41,4 +40,4 @@ What we did and didn't do:
 - Upstream regularly tests on Linux; macOS was untested at the time of writing. A Linux VM or a Raspberry Pi is the fallback.
 - Anything you dump stays on your machine. Don't publish Apple firmware or keys.
 
-Follow the upstream instructions, not a copy here; they change. See the [disclaimers](../README.md#disclaimers): this step can void warranties and, done wrong, can brick a device.
+Follow the upstream instructions, not a copy here; they change. Read [the exploit section of LEGAL.md](../LEGAL.md#exploits-and-firmware) before you start: done wrong, this can brick a device.
