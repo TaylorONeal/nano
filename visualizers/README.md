@@ -65,7 +65,7 @@ NANO_PROFILE=wide python3 nano_tv.py arcade my-song.m4a     # level 3.0, about 1
 
 ## Verse cards
 
-[`sutras.tsv`](sutras.tsv) has 17 verses, tab-separated: number, Devanagari, transliteration, English. The English lines are our own short paraphrases.
+[`sutras.tsv`](sutras.tsv) has 17 verses, tab-separated: number, Devanagari, transliteration, English. The English lines are our own short paraphrases. An AI agent wrote out the Sanskrit and it hasn't been checked against an edition ([details](../LEGAL.md#the-yoga-text)).
 
 You can change the English and the transliteration in any text editor. The Devanagari is drawn from pre-shaped bitmaps in `station/devanagari.npz`, so if you edit or add a Sanskrit line, rebuild that file with `python3 station/build_devanagari.py`. That one step needs HarfBuzz's `hb-view` (`brew install harfbuzz`).
 

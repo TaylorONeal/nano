@@ -40,7 +40,7 @@ The docs mention wInd3x, a tool that runs unsigned code on some iPods. This repo
 
 ## The yoga text
 
-The Sanskrit verses are from Patanjali's Yoga Sutras, an ancient text in the public domain. We didn't record which printed edition the lines were checked against, so treat them as a good-faith transcription and [tell us](CONTRIBUTING.md) if one is wrong. The English lines are our own short paraphrases, not a formal translation. Nothing here is medical or health advice, breathing exercise included.
+The Sanskrit verses are from Patanjali's Yoga Sutras, an ancient text in the public domain. An AI agent wrote out the lines here, in Devanagari and transliteration. They weren't copied from a printed edition or checked against one, and a few are shortened or have joined words split apart. Don't use them as a study text or a tattoo reference, and [tell us](CONTRIBUTING.md) if one is wrong. The English lines are our own short paraphrases, not a formal translation. Nothing here is medical or health advice, breathing exercise included.
 
 ## Flashing lights
 

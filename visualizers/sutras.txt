@@ -1,4 +1,4 @@
-# One caption per line for mandala.py. Sanskrit is Patanjali's Yoga Sutras; English glosses are our own short paraphrases.
+# One caption per line for mandala.py. Patanjali's Yoga Sutras, written out by an AI agent and not checked against an edition; English glosses are our own short paraphrases.
 1.1 atha yogānuśāsanam  ·  Now, the teaching of yoga
 1.2 yogaś citta-vṛtti-nirodhaḥ  ·  Yoga stills the waves of the mind
 1.3 tadā draṣṭuḥ svarūpe 'vasthānam  ·  Then the seer rests in its own nature
