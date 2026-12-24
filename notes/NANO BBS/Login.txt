@@ -8,4 +8,4 @@ MESSAGE BOARD: 1 UNREAD.
 
 [1] <a href="Archive.txt">OPEN /ARCHIVE</a>
 [2] <a href="Arcade.txt">PLAY DOOR GAME</a>
-[3] <a href="Wopr.txt">LIST GAMES</a>
+[3] <a href="Games.txt">LIST GAMES</a>
