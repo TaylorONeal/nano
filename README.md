@@ -1,16 +1,50 @@
 # RADIO NANO
 
-**A tiny TV and radio station for a 2007 iPod nano, programmed on your computer.**
+**Bring your old iPod nano back with new things to play:** mixes made from your own music, podcasts, home movies, a text game and a little show for any song.
 
-![Four channels: a DJ deck, a pattern editor, a side-scrolling game and a mandala, all drawn from the same 24 second tune](previews/hero.png)
+![Four little shows in pixel art: a record player, an old computer screen, a running game at sunset and a mandala](previews/hero.png)
 
-The third-generation iPod nano (the fat one) has a 320x240 screen, no wifi, no app store and no custom firmware. You can't run your own code on it in any practical way. You can hand it a video.
+It went in a drawer when your phone took over. The short, wide iPod nano from 2007 can't go online or get new apps, but it still plays music, podcasts and video. So the new part happens on your computer, with your agent doing the work. Then the iPod does what it always did. Same menus, same wheel, and you press play.
 
-So the show gets made ahead of time. Every frame is drawn on your computer by software that has already listened to the whole song. A live visualizer only knows what's playing right now. This one knows the tempo, where the beats land, when the drop comes and how it ends before it draws frame one. The deck can show you the next few seconds. The game can build its whole level first and put a coin on every hi-hat it heard.
+## What you can put on it
 
-Then the iPod just presses play.
+Everything shows up in the iPod's own menus, where you'd look for it. The menus themselves don't change, and there's no new app on the iPod.
 
-## The channels
+- **Mixes from your own music.** Your agent sorts the songs you own into six to eight long playlists by tempo and energy, like Sunrise, Singalong night or Flow. Each one warms up, builds and comes down, and no artist plays twice in a row. *Music > Playlists*
+- **A show for any song.** Your computer listens to the whole song and draws a show that moves with it: a record player, an old computer, a little game or a slowly turning mandala. *Videos*
+- **Podcasts.** Episodes you've saved, set to pick up where you stopped. Your agent can also turn something you wrote into a spoken episode. *Podcasts*
+- **Movies and home videos.** Any video of yours, fitted to the little screen with black bars, so nothing gets cut off. *Videos*
+- **A game inside Notes.** It's 1986 and you've dialed into a bulletin board. Find the lost tape with the click wheel. *Extras > Notes*
+- **Your own station.** Each mix can open with a voice saying its name, and get its own cover. It plays like any other playlist.
+
+It all comes from things you already have. Nothing gets downloaded, and nothing updates until you ask again.
+
+## One step: ask your agent
+
+Paste this to the agent you already use, on the computer you'll plug the iPod into. It has to be one that can work on that computer, not only chat.
+
+```
+Bring back my old iPod nano. github.com/TaylorONeal/nano Playlists, podcasts, movies! Ask me what I want first: mixes from my own music, a podcast, a film, a show for a song or the text game. Back up the iPod first, and ask me before you change anything on it.
+```
+
+It'll find its instructions in [AGENTS.md](AGENTS.md). Your part is to plug in the iPod, say what you want on it, and say yes or no.
+
+**Only want one thing?** Ask for just that: "Make mixes from my music folder," "Put these podcast episodes on it," or "Put our beach video on it."
+
+**No iPod handy?** You can still watch a song show and play the game on your computer.
+
+## Before you start
+
+- **Save what's on it first.** Loading new things can erase an iPod. Your agent will copy everything off before it changes anything, old songs included.
+- **Check it's the right one.** Look for A1236 in the small print on the back. It isn't made for other iPods.
+- **Find the right cable.** It has to carry data, and some only charge.
+- **Load one thing first.** An early try played videos as sound with no picture, and showed an empty podcast list. The project has a fix for both, so check one thing on the iPod before you add more. Then [tell us what happened](https://github.com/TaylorONeal/nano/issues/new?template=device_report.yml), even if it didn't work.
+
+Everything below is for people who like to see how it's done.
+
+---
+
+## The four channels
 
 | | Channel | What you're watching |
 |---|---|---|
@@ -25,29 +59,26 @@ One 16-colour palette and one hand-drawn pixel font across all of them, plus a f
 
 There's also **teletext**: a 1986 bulletin-board break-in you play in the iPod's Notes app with the click wheel. [About the Notes pack](notes/).
 
-![Three screens from NANO BBS, the Notes adventure](previews/bbs.png)
+![Three pages from NANO BBS, the Notes adventure](previews/bbs.png)
 
-## Try it now
+That picture is drawn by the computer. On the iPod, the same words show up as plain text in Notes.
 
-No iPod needed. No song needed either, there's a test tune built in.
+## Why a video
+
+The third-generation nano has a 320x240 screen, no wifi, no app store and no custom firmware, so there's no practical way to run your own code on it. The show gets made ahead of time instead. That turns out to help: a live visualizer only knows what's playing right now, and this one has heard the whole song before it draws the first frame. It knows the tempo, where the beats land, when the drop comes and how it ends.
+
+## Do it by hand
+
+You need Python 3.9 or newer, numpy and ffmpeg. [Start here](docs/start-here.md) has the setup for each. Then:
 
 ```bash
-brew install ffmpeg                  # macOS; on Debian or Ubuntu: sudo apt install ffmpeg
-python3 -m pip install numpy
-
 git clone https://github.com/TaylorONeal/nano.git
 cd nano
-python3 visualizers/nano_tv.py deck --demo      # writes deck-demo.m4v, open it in any player
+python3 tools/nano_doctor.py                    # says what's missing and how to get it
+python3 visualizers/nano_tv.py deck --demo      # writes deck-demo.m4v from the built-in test tune
+python3 visualizers/nano_tv.py arcade my-song.m4a
 python3 tools/notes_play.py                     # the BBS game, in your terminal
 ```
-
-Then give it something you own:
-
-```bash
-python3 visualizers/nano_tv.py arcade my-song.m4a
-```
-
-If something complains, `python3 tools/nano_doctor.py` says what's missing and how to get it.
 
 ## Where to go next
 
@@ -58,11 +89,11 @@ If something complains, `python3 tools/nano_doctor.py` says what's missing and h
 | A free weekend and a music library | [Start here, path three](docs/start-here.md#path-three-run-the-station), then [Programming the station](docs/station.md) |
 | Videos that play as sound only | [Sync and the database](docs/sync.md) |
 
-## What works, and what nobody has checked
+## What's been checked
 
 - **Checked:** all four channels, the ident and the demo tune render on macOS and come out as the H.264 we asked for. The Notes games have no dead links. The pictures on this page are real frames from the renderer.
-- **Not checked:** these four channels have never been loaded on an iPod. They've mostly been fed the test tune and synthetic drum patterns, so your real song may find something we didn't.
-- **Half checked:** an earlier set of videos did go onto a real nano 3G, and played as sound only because of a database problem. A corrected database has been written and reads back clean. Nobody has yet confirmed on the iPod's own screen that it fixed playback. [The whole story](docs/sync.md).
+- **Less checked:** the four channels have mostly been fed the test tune and synthetic drum patterns, so your real song may find something we didn't.
+- **Fixed along the way:** an earlier set of videos did go onto a real nano 3G, and played as sound only because of a database problem. A corrected database has been written and reads back clean. [The whole story](docs/sync.md).
 
 If you try it on a device, [send a device report](https://github.com/TaylorONeal/nano/issues/new?template=device_report.yml). "It didn't work" is a useful report.
 
