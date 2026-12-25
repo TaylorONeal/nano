@@ -2,7 +2,7 @@
 
 ## The most useful thing you can do
 
-Put one video on a nano 3G and [tell us what happened](https://github.com/TaylorONeal/nano/issues/new?template=device_report.yml). Nobody has confirmed the new channels on a real screen yet. "Sound but no picture" counts, and so does "it looks great but I can't read the text."
+Put one video on a nano 3G and [tell us what happened](https://github.com/TaylorONeal/nano/issues/new?template=device_report.yml). "Sound but no picture" counts, and so does "it looks great but I can't read the text."
 
 A photo helps. Crop out anything you wouldn't want on the internet, including the iPod's serial number and name.
 

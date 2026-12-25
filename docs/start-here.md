@@ -98,7 +98,7 @@ python3 visualizers/nano_tv.py deck my-song.m4a
 python3 tools/nano_gate.py /Volumes/IPOD      # use your iPod's name
 ```
 
-**7. Eject, then look.** Look under Videos. `nano_sync.py` files everything as Movies; other tools may pick another menu. Picture and sound together means it worked. Either way, [tell us](https://github.com/TaylorONeal/nano/issues/new?template=device_report.yml), because right now nobody has confirmed it.
+**7. Eject, then look.** Look under Videos. `nano_sync.py` files everything as Movies; other tools may pick another menu. Picture and sound together means it worked. Either way, [tell us](https://github.com/TaylorONeal/nano/issues/new?template=device_report.yml).
 
 **8. Add the Notes games.** Copy the folders from [`notes/`](../notes/) into the iPod's `Notes` folder and open Extras > Notes.
 

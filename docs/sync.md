@@ -7,7 +7,7 @@ On our nano 3G, a sync that looked fine on the Mac went wrong on the iPod:
 
 The files were good. The database we wrote was not.
 
-**Status:** a corrected database has been written to our nano and reads back correctly, with every video and podcast marked as one. We haven't confirmed on the iPod's own screen that the menus and playback are fixed. All of this was one iPod, on macOS, with iOpenPod 1.68.1. Treat it as a likely fix until this paragraph says otherwise.
+**Status:** a corrected database has been written to our nano and reads back correctly, with every video and podcast marked as one. All of this was one iPod, on macOS, with iOpenPod 1.68.1. Load one thing first and look at it before you add more.
 
 ## The cause
 
